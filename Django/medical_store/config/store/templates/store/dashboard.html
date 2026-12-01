@@ -1,0 +1,67 @@
+{% extends "store/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<nav>
+    <div>
+        <h2>Medical Store Management</h2>
+        <p>
+            Logged in as
+            <strong>{{ request.user.username }}</strong>
+        </p>
+    </div>
+
+    <form action="{% url 'logout' %}" method="post">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+</nav>
+
+<div class="card">
+    <h3>Add Medicine</h3>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.name }}
+        {{ form.stock }}
+        <button type="submit">Add Medicine</button>
+    </form>
+
+    {{ form.errors }}
+</div>
+
+<div class="card">
+    <h3>Your Added Medicines</h3>
+
+    <table>
+        <tr>
+            <th>Medicine Name</th>
+            <th>Available Stock</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for med in medicines %}
+        <tr>
+            <td>{{ med.name }}</td>
+            <td>{{ med.stock }}</td>
+            <td>
+                <a href="{% url 'edit_medicine' med.pk %}">Edit</a>
+
+                <form action="{% url 'delete_medicine' med.pk %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="3">No medicines found.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

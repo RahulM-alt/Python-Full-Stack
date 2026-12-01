@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Log In</title>
+</head>
+<body>
+  <h1>Log In</h1>
+  <form method="post">
+    {% csrf_token %}
+    {% if request.GET.next %}
+      <input type="hidden" name="next" value="{{ request.GET.next }}" />
+    {% endif %}
+    {{ form.as_p }}
+    <button type="submit">Log In</button>
+  </form>
+  <p>Need an account? <a href="{% url 'signup' %}">Sign up</a></p>
+</body>
+</html>

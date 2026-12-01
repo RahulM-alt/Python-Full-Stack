@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}My Website{% endblock %}</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { display: flex; flex-direction: column; min-height: 100vh; background-color: #f4f6f9; color: #333; }
+    
+    /* Top Header */
+    .site-header { background-color: #1e293b; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.5rem; font-weight: bold; }
+    .nav-links { display: flex; gap: 15px; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; padding: 6px 12px; border-radius: 4px; }
+    .nav-links a:hover, .nav-links a.active { background-color: #2563eb; color: white; }
+
+    /* Main Container */
+    .content-container { flex: 1; max-width: 900px; width: 100%; margin: 2rem auto; padding: 0 1rem; }
+    .page-card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+
+    /* Bottom Notice Board */
+    .notice-board { background-color: #fef3c7; border-top: 3px solid #f59e0b; padding: 1.5rem 2rem; margin-top: auto; }
+    .notice-board h3 { color: #92400e; margin-bottom: 0.5rem; }
+    .notice-board ul { list-style-type: square; padding-left: 1.2rem; }
+    .notice-board li { color: #78350f; margin-bottom: 0.25rem; }
+  </style>
+</head>
+<body>
+
+  <!-- COMMON TOP SECTION -->
+  <header class="site-header">
+    <div class="logo">My Website</div>
+    <nav class="nav-links">
+      <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a>
+      <a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a>
+      <a href="{% url 'contact' %}" class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a>
+    </nav>
+  </header>
+
+  <!-- PAGE CONTENT GOES HERE -->
+  <main class="content-container">
+    <div class="page-card">
+      {% block content %}
+      {% endblock %}
+    </div>
+  </main>
+
+  <!-- COMMON BOTTOM SECTION (NOTICE BOARD) -->
+  <footer class="notice-board">
+    <h3>📌 Notice Board</h3>
+    <ul>
+      <li>Website will be under maintenance this Saturday</li>
+      <li>New blog section coming soon!</li>
+      <li>Contact us for more information</li>
+    </ul>
+  </footer>
+
+</body>
+</html>

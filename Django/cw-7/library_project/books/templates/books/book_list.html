@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book List</title>
+</head>
+<body>
+    <h1>Library Book Collection</h1>
+    <ul>
+        {% for book in books %}
+            <li><strong>{{ book.title }}</strong> by {{ book.author }}</li>
+        {% empty %}
+            <li>No books have been added yet.</li>
+        {% endfor %}
+    </ul>
+    <br>
+    <a href="{% url 'add_book' %}">Add Another Book</a>
+</body>
+</html>

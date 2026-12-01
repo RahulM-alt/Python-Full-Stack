@@ -1,0 +1,11 @@
+{% extends 'members/base.html' %}
+
+{% block content %}
+<h2>Book Club - Member Login</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Log In</button>
+</form>
+<p>New member? <a href="{% url 'signup' %}">Sign up here</a>.</p>
+{% endblock %}

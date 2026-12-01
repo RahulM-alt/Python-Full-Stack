@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Enter Username</title>
+</head>
+<body>
+    <h2>Please Enter Your Username</h2>
+    <form action="{% url 'result_page' %}" method="GET">
+        {{ form.as_p }}
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>

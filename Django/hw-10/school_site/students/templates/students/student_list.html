@@ -1,0 +1,42 @@
+{% extends 'students/base.html' %}
+
+{% block content %}
+<a href="{% url 'student_create' %}" class="btn btn-primary">+ Add New Student</a>
+
+<!-- Search Form -->
+<form method="get" class="search-bar">
+    <input type="text" name="q" value="{{ query }}" placeholder="Search student by name...">
+    <button type="submit" class="btn btn-primary">Search</button>
+    {% if query %}
+        <a href="{% url 'student_list' %}" class="btn" style="background:#6c757d; color:white;">Reset</a>
+    {% endif %}
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Class</th>
+            <th>Age</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for student in students %}
+        <tr>
+            <td>{{ student.name }}</td>
+            <td>{{ student.student_class }}</td>
+            <td>{{ student.age }}</td>
+            <td>
+                <a href="{% url 'student_update' student.pk %}" class="btn btn-warning">Edit</a>
+                <a href="{% url 'student_delete' student.pk %}" class="btn btn-danger">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No student records found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

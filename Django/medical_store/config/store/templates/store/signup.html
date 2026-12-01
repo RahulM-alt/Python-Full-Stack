@@ -1,0 +1,15 @@
+{% extends "store/base.html" %}
+{% block title %}Sign Up — Medical Store{% endblock %}
+{% block content %}
+<nav>
+  <h2>Medical Store — Sign Up</h2>
+  <a href="{% url 'login' %}">Login</a>
+</nav>
+<div class="card">
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Create Account</button>
+  </form>
+</div>
+{% endblock %}

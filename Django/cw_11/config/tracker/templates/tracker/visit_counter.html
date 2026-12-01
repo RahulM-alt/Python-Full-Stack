@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Visit Counter</title>
+</head>
+<body>
+  <header>
+    <span>Logged in as <strong>{{ request.user.username }}</strong></span>
+    <form method="post" action="{% url 'logout' %}" style="display:inline;">
+      {% csrf_token %}
+      <button type="submit">Log Out</button>
+    </form>
+  </header>
+
+  <main>
+    <h1>Visit Counter</h1>
+    <p>You have visited this page <strong>{{ visits }}</strong> time{{ visits|pluralize }}.</p>
+  </main>
+</body>
+</html>

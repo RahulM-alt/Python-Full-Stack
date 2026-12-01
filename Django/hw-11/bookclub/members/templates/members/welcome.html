@@ -1,0 +1,13 @@
+{% extends 'members/base.html' %}
+
+{% block content %}
+<h2>Welcome to the Book Club, {{ user.username }}!</h2>
+
+<p>You have visited this welcome page <strong>{{ visits }}</strong> time(s) during your current session.</p>
+
+<hr>
+<form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Log Out</button>
+</form>
+{% endblock %}
