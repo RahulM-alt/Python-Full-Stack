@@ -1,0 +1,19 @@
+.task-list {
+  list-style-type: none;
+  padding-left: 0;
+  margin-bottom: 0;
+}
+
+.task-item {
+  padding: 8px 12px;
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+
+.task-message {
+  font-weight: 500;
+  color: #495057;
+  font-style: italic;
+}
